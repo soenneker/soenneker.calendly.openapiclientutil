@@ -46,6 +46,6 @@
     <ItemGroup>
         <PackageReference Include="Soenneker.Kiota.GenericAuthenticationProvider" Version="11.0.65" />
         <PackageReference Include="Soenneker.Calendly.HttpClients" Version="11.0.200" />
-        <PackageReference Include="Soenneker.Calendly.OpenApiClient" Version="11.0.163" />
+        <PackageReference Include="Soenneker.Calendly.OpenApiClient" Version="11.0.165" />
     </ItemGroup>
 </Project>
