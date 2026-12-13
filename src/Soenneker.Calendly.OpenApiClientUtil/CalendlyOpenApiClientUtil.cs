@@ -21,14 +21,15 @@ public sealed class CalendlyOpenApiClientUtil : ICalendlyOpenApiClientUtil
 
     public CalendlyOpenApiClientUtil(ICalendlyOpenApiHttpClient httpClientUtil, IConfiguration configuration)
     {
-        _client = new AsyncSingleton<CalendlyOpenApiClient>(async token =>
+        _client = new AsyncSingleton<CalendlyOpenApiClient>((httpClientUtil, configuration), static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token)
+            var (clientProvider, config) = ((ICalendlyOpenApiHttpClient, IConfiguration))state;
+            HttpClient httpClient = await clientProvider.Get(token)
                                                         .NoSync();
 
-            var apiKey = configuration.GetStringStrict("Calendly:ApiKey");
-            string authHeaderName = configuration["Calendly:AuthHeaderName"] ?? "Authorization";
-            string authHeaderValueTemplate = configuration["Calendly:AuthHeaderValueTemplate"] ?? "Bearer {token}";
+            var apiKey = config.GetStringStrict("Calendly:ApiKey");
+            string authHeaderName = config["Calendly:AuthHeaderName"] ?? "Authorization";
+            string authHeaderValueTemplate = config["Calendly:AuthHeaderValueTemplate"] ?? "Bearer {token}";
             string authHeaderValue = authHeaderValueTemplate.Replace("{token}", apiKey, StringComparison.Ordinal);
 
             var requestAdapter = new HttpClientRequestAdapter(new GenericAuthenticationProvider(authHeaderName, authHeaderValue), httpClient: httpClient);
