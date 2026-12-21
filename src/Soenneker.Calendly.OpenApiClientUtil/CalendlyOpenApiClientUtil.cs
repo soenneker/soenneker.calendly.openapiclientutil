@@ -29,8 +29,8 @@ public sealed class CalendlyOpenApiClientUtil : ICalendlyOpenApiClientUtil
 
             var apiKey = config.GetStringStrict("Calendly:ApiKey");
             string authHeaderName = config["Calendly:AuthHeaderName"] ?? "Authorization";
-            string authHeaderValueTemplate = config["Calendly:AuthHeaderValueTemplate"] ?? "Bearer {token}";
-            string authHeaderValue = authHeaderValueTemplate.Replace("{token}", apiKey, StringComparison.Ordinal);
+            string? template = config["Calendly:AuthHeaderValueTemplate"];
+            string authHeaderValue = template is null ? "Bearer " + apiKey : template.Replace("{token}", apiKey, StringComparison.Ordinal);
 
             var requestAdapter = new HttpClientRequestAdapter(new GenericAuthenticationProvider(authHeaderName, authHeaderValue), httpClient: httpClient);
 
